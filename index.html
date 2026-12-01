@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Srbija Vesti" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Srbija Vesti Uživo — N1 &amp; Nova.rs Prioritet (v4)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      --primary: #dc2626;
+      --primary-soft: rgba(220, 38, 38, 0.1);
+      --accent: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --prio-bg: rgba(220, 38, 38, 0.1);
+      --prio-border: rgba(220, 38, 38, 0.35);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1f2937;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-faint: #94a3b8;
+      --primary: #ef4444;
+      --primary-soft: rgba(239, 68, 68, 0.16);
+      --accent: #3b82f6;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --prio-bg: rgba(239, 68, 68, 0.15);
+      --prio-border: rgba(239, 68, 68, 0.42);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #dc2626 0%, #0d9488 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-faint);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .live-dot.loading {
+      background: var(--warning);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .spin {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Search & Filter Bar */
+    .filter-area {
+      margin-top: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-faint);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 36px 0 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--text-faint);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .chips-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chips-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip.prio-chip {
+      border-color: var(--prio-border);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .chip.prio-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 12px calc(92px + var(--safe-bottom));
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .pin-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .pin-toggle-btn.active {
+      background: var(--prio-bg);
+      border-color: var(--prio-border);
+      color: var(--primary);
+    }
+
+    /* News Cards */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .news-card.is-priority {
+      border-left: 3.5px solid var(--primary);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .source-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .prio-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--prio-bg);
+      border: 1px solid var(--prio-border);
+      color: var(--primary);
+      letter-spacing: 0.2px;
+    }
+
+    .cat-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-faint);
+    }
+
+    .time-tag {
+      font-size: 11.5px;
+      color: var(--text-faint);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .time-exact {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .news-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.36;
+      color: var(--text);
+    }
+
+    .news-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .news-desc {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .compact-mode .news-desc {
+      display: none;
+    }
+
+    .compact-mode .news-card {
+      padding: 10px 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 2px;
+    }
+
+    .card-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .mini-btn.saved {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Panels */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .source-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .source-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .source-item.prio-source {
+      border-color: var(--prio-border);
+      background: var(--prio-bg);
+    }
+
+    .source-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .source-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .source-sub {
+      font-size: 11.5px;
+      color: var(--text-faint);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border);
+      transition: 0.2s;
+      border-radius: 26px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+    }
+
+    input:checked + .slider {
+      background-color: var(--success);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    /* Settings */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-label {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-top: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 60px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-faint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 24px);
+      background: var(--primary);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-faint);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(74px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="logo-badge">RS</div>
+          <div class="brand-text">
+            <h1>Srbija Vesti Uživo</h1>
+            <div class="brand-sub">
+              <span class="live-dot" id="status-dot"></span>
+              <span id="status-summary">Učitavanje N1 &amp; Nova.rs...</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="btn-theme" title="Promeni temu" aria-label="Promeni temu">
+            <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button class="icon-btn primary" id="btn-refresh" aria-label="Osveži vesti">
+            <svg id="icon-refresh" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Osveži</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Category Filters -->
+      <div class="filter-area" id="feed-filters">
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="search" id="search-input" class="search-input" placeholder="Pretraži naslove ili portal (N1, Nova, RTS...)" autocomplete="off" />
+          <button type="button" id="btn-clear-search" class="clear-btn" aria-label="Obriši pretragu">✕</button>
+        </div>
+
+        <div class="chips-row" id="category-chips">
+          <button class="chip active" data-cat="Sve">Sve vesti</button>
+          <button class="chip prio-chip" data-cat="PRIORITET">⭐ N1 &amp; Nova.rs</button>
+          <button class="chip" data-cat="Javni servis / Agencije">Agencije &amp; RTS</button>
+          <button class="chip" data-cat="Dnevni portali">Dnevni portali</button>
+          <button class="chip" data-cat="Istraživački & Nedeljnici">Istraživački &amp; Nedeljnici</button>
+          <button class="chip" data-cat="Regionalni">Regionalni</button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" id="main-container">
+
+    <!-- TAB 1: CHRONOLOGICAL FEED -->
+    <section id="tab-feed">
+      <div class="status-strip">
+        <div>
+          <strong id="visible-count">0</strong> vesti · <span id="prio-count-label">N1 &amp; Nova: 0</span>
+        </div>
+        <button type="button" class="pin-toggle-btn active" id="btn-pin-priority" title="Prikaži N1 i Nova.rs prve na listi">
+          ★ N1 &amp; Nova na vrhu: UKLJ
+        </button>
+      </div>
+      <div class="feed-list" id="feed-list"></div>
+    </section>
+
+    <!-- TAB 2: 30 SOURCES MANAGER -->
+    <section id="tab-sources" class="hidden">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">30 Srpskih Izvora Vesti</h2>
+            <div style="font-size:12px; color:var(--text-faint); margin-top:2px;">N1 Srbija i Nova.rs su podešeni kao Top prioritet</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn" id="btn-enable-all">Uključi sve</button>
+            <button class="mini-btn" id="btn-disable-all">Isključi sve</button>
+          </div>
+        </div>
+        <div class="source-grid" id="sources-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SAVED BOOKMARKS -->
+    <section id="tab-saved" class="hidden">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Sačuvane Vesti</h2>
+            <div style="font-size:12px; color:var(--text-faint); margin-top:2px;">Čuvaju se lokalno u memoriji telefona</div>
+          </div>
+          <button class="mini-btn" id="btn-clear-saved">Obriši sve</button>
+        </div>
+        <div class="feed-list" id="saved-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS -->
+    <section id="tab-settings" class="hidden">
+      <div class="panel-card">
+        <h2 class="panel-title" style="margin-bottom:6px;">Podešavanja Aplikacije (v4)</h2>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">N1 Srbija i Nova.rs uvek na vrhu</div>
+            <div class="setting-desc">Prikazuje najnovije vesti sa N1 i Nova.rs iznad ostalih portala</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-pin-priority" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Kompaktan prikaz (samo naslovi)</div>
+            <div class="setting-desc">Sakriva kratak opis vesti radi bržeg pregleda naslova</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-compact" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Automatsko osvežavanje (5 min)</div>
+            <div class="setting-desc">Automatski povlači najnovije vesti dok je aplikacija otvorena</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-autorefresh" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Obriši lokalni keš</div>
+            <div class="setting-desc">Resetuje sačuvane podatke i ponovo učitava sve izvore</div>
+          </div>
+          <button class="mini-btn" id="btn-reset-cache">Resetuj keš</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Podeli aplikaciju</div>
+            <div class="setting-desc">Pošalji link aplikacije putem Vibera, WhatsApp-a ili poruke</div>
+          </div>
+          <button class="icon-btn primary" id="btn-share-app">Podeli</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav" aria-label="Glavna navigacija">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="feed">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        <span>Vesti</span>
+      </button>
+
+      <button class="nav-btn" data-tab="sources">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+        <span>30 Izvora</span>
+        <span class="nav-badge" id="nav-sources-badge">30</span>
+      </button>
+
+      <button class="nav-btn" data-tab="saved">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span>Sačuvano</span>
+        <span class="nav-badge hidden" id="nav-saved-badge">0</span>
+      </button>
+
+      <button class="nav-btn" data-tab="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Opcije</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Safe Storage */
+      const memoryFallback = {};
+      const safeStorage = {
+        get(key, defaultVal) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw !== null ? JSON.parse(raw) : defaultVal;
+          } catch (e) {
+            return Object.prototype.hasOwnProperty.call(memoryFallback, key)
+              ? memoryFallback[key]
+              : defaultVal;
+          }
+        },
+        set(key, val) {
+          memoryFallback[key] = val;
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        },
+        remove(key) {
+          delete memoryFallback[key];
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {}
+        }
+      };
+
+      /* 2. Top Priority Sources & 30 Serbian News Portals */
+      const PRIORITY_IDS = new Set(["n1", "nova"]);
+
+      const SOURCES = [
+        /* TOP PRIORITY */
+        {
+          id: "n1",
+          name: "N1 Srbija",
+          domain: "n1info.rs",
+          priority: true,
+          rss: [
+            "https://n1info.rs/feed/",
+            "https://n1info.rs/vesti/feed/",
+            "https://news.google.com/rss/search?q=site:n1info.rs+when:2d&hl=sr&gl=RS&ceid=RS:sr"
+          ],
+          cat: "Dnevni portali",
+          color: "#dc2626"
+        },
+        {
+          id: "nova",
+          name: "Nova.rs",
+          domain: "nova.rs",
+          priority: true,
+          rss: [
+            "https://nova.rs/feed/",
+            "https://nova.rs/vesti/feed/",
+            "https://news.google.com/rss/search?q=site:nova.rs+when:2d&hl=sr&gl=RS&ceid=RS:sr"
+          ],
+          cat: "Dnevni portali",
+          color: "#0d9488"
+        },
+
+        /* AGENCIES & PUBLIC BROADCASTERS */
+        { id: "rts", name: "RTS", domain: "rts.rs", rss: ["https://www.rts.rs/page/stories/sr/rss.html", "https://www.rts.rs/rss.html", "https://news.google.com/rss/search?q=site:rts.rs+when:1d&hl=sr&gl=RS&ceid=RS:sr"], cat: "Javni servis / Agencije", color: "#1d4ed8" },
+        { id: "rtv", name: "RTV", domain: "rtv.rs", rss: ["https://www.rtv.rs/sr_lat/rss", "https://rtv.rs/sr_lat/rss/vesti"], cat: "Javni servis / Agencije", color: "#0284c7" },
+        { id: "tanjug", name: "Tanjug", domain: "tanjug.rs", rss: ["https://www.tanjug.rs/rss", "https://news.google.com/rss/search?q=site:tanjug.rs+when:1d&hl=sr&gl=RS&ceid=RS:sr"], cat: "Javni servis / Agencije", color: "#b91c1c" },
+        { id: "beta", name: "Beta", domain: "beta.rs", rss: ["https://beta.rs/rss"], cat: "Javni servis / Agencije", color: "#0369a1" },
+        { id: "fonet", name: "FoNet", domain: "fonet.rs", rss: ["https://fonet.rs/rss"], cat: "Javni servis / Agencije", color: "#4338ca" },
+
+        /* DAILY PORTALS */
+        { id: "danas", name: "Danas", domain: "danas.rs", rss: ["https://www.danas.rs/feed/", "https://news.google.com/rss/search?q=site:danas.rs+when:1d&hl=sr&gl=RS&ceid=RS:sr"], cat: "Dnevni portali", color: "#991b1b" },
+        { id: "blic", name: "Blic", domain: "blic.rs", rss: ["https://www.blic.rs/rss/danasnje-vesti"], cat: "Dnevni portali", color: "#e11d48" },
+        { id: "b92", name: "B92", domain: "b92.net", rss: ["https://www.b92.net/info/rss/vesti.xml"], cat: "Dnevni portali", color: "#ea580c" },
+        { id: "kurir", name: "Kurir", domain: "kurir.rs", rss: ["https://www.kurir.rs/rss"], cat: "Dnevni portali", color: "#be123c" },
+        { id: "telegraf", name: "Telegraf", domain: "telegraf.rs", rss: ["https://www.telegraf.rs/rss"], cat: "Dnevni portali", color: "#2563eb" },
+        { id: "politika", name: "Politika", domain: "politika.rs", rss: ["https://www.politika.rs/rss/"], cat: "Dnevni portali", color: "#1e293b" },
+        { id: "novosti", name: "Večernje novosti", domain: "novosti.rs", rss: ["https://www.novosti.rs/rss/sve-vesti"], cat: "Dnevni portali", color: "#1d4ed8" },
+        { id: "euronews", name: "Euronews Srbija", domain: "euronews.rs", rss: ["https://www.euronews.rs/rss", "https://news.google.com/rss/search?q=site:euronews.rs+when:2d&hl=sr&gl=RS&ceid=RS:sr"], cat: "Dnevni portali", color: "#0284c7" },
+        { id: "mondo", name: "Mondo", domain: "mondo.rs", rss: ["https://mondo.rs/rss"], cat: "Dnevni portali", color: "#f97316" },
+        { id: "direktno", name: "Direktno", domain: "direktno.rs", rss: ["https://direktno.rs/rss"], cat: "Dnevni portali", color: "#dc2626" },
+        { id: "espreso", name: "Espreso", domain: "espreso.co.rs", rss: ["https://www.espreso.co.rs/rss"], cat: "Dnevni portali", color: "#c026d3" },
+        { id: "republika", name: "Republika", domain: "republika.rs", rss: ["https://www.republika.rs/rss"], cat: "Dnevni portali", color: "#b91c1c" },
+
+        /* INVESTIGATIVE & WEEKLIES */
+        { id: "insajder", name: "Insajder", domain: "insajder.net", rss: ["https://insajder.net/rss", "https://news.google.com/rss/search?q=site:insajder.net+when:3d&hl=sr&gl=RS&ceid=RS:sr"], cat: "Istraživački & Nedeljnici", color: "#b45309" },
+        { id: "vreme", name: "Vreme", domain: "vreme.com", rss: ["https://www.vreme.com/feed/"], cat: "Istraživački & Nedeljnici", color: "#991b1b" },
+        { id: "nin", name: "NIN", domain: "nin.rs", rss: ["https://www.nin.rs/rss"], cat: "Istraživački & Nedeljnici", color: "#7f1d1d" },
+        { id: "nedeljnik", name: "Nedeljnik", domain: "nedeljnik.rs", rss: ["https://www.nedeljnik.rs/feed/"], cat: "Istraživački & Nedeljnici", color: "#1e40af" },
+        { id: "pescanik", name: "Peščanik", domain: "pescanik.net", rss: ["https://pescanik.net/feed/"], cat: "Istraživački & Nedeljnici", color: "#4b5563" },
+        { id: "krik", name: "KRIK", domain: "krik.rs", rss: ["https://www.krik.rs/feed/", "https://news.google.com/rss/search?q=site:krik.rs+when:7d&hl=sr&gl=RS&ceid=RS:sr"], cat: "Istraživački & Nedeljnici", color: "#111827" },
+        { id: "birn", name: "BIRN Srbija", domain: "birn.rs", rss: ["https://birn.rs/feed/", "https://balkaninsight.com/sr/feed/"], cat: "Istraživački & Nedeljnici", color: "#0f766e" },
+        { id: "cins", name: "CINS", domain: "cins.rs", rss: ["https://www.cins.rs/feed/"], cat: "Istraživački & Nedeljnici", color: "#15803d" },
+        { id: "istinomer", name: "Istinomer", domain: "istinomer.rs", rss: ["https://www.istinomer.rs/feed/"], cat: "Istraživački & Nedeljnici", color: "#6d28d9" },
+
+        /* REGIONAL */
+        { id: "021", name: "021.rs", domain: "021.rs", rss: ["https://www.021.rs/rss", "https://news.google.com/rss/search?q=site:021.rs+when:1d&hl=sr&gl=RS&ceid=RS:sr"], cat: "Regionalni", color: "#0369a1" },
+        { id: "juznevesti", name: "Južne vesti", domain: "juznevesti.com", rss: ["https://www.juznevesti.com/feed/"], cat: "Regionalni", color: "#047857" }
+      ];
+
+      /* 3. State (v5 keys, migrating saved items from v4 if present) */
+      const prevSaved = safeStorage.get("sv_saved_v4", []);
+      const state = {
+        activeTab: "feed",
+        selectedCategory: "Sve",
+        searchQuery: "",
+        enabledSources: safeStorage.get("sv_enabled_v5", SOURCES.map(s => s.id)),
+        savedItems: safeStorage.get("sv_saved_v5", prevSaved).filter(x => x && x.title && x.title.length > 6),
+        cachedItems: safeStorage.get("sv_cache_v5", []).filter(x => x && x.title && x.title.length > 6),
+        pinPriority: safeStorage.get("sv_pin_priority_v5", true),
+        compactMode: safeStorage.get("sv_compact_v5", false),
+        autoRefresh: safeStorage.get("sv_autorefresh_v5", true),
+        darkTheme: safeStorage.get("sv_dark_v5", true),
+        itemsMap: new Map(),
+        sourceStatus: {}, // id -> 'loading' | 'live' | 'unavailable' | 'off'
+        sourceCount: {},  // id -> number
+        isFetching: false,
+        lastUpdated: null
+      };
+
+      /* Ensure N1 and Nova.rs are always enabled by default */
+      ["n1", "nova"].forEach(pid => {
+        if (!state.enabledSources.includes(pid)) {
+          state.enabledSources.unshift(pid);
+        }
+      });
+
+      /* 4. DOM References */
+      const el = {
+        statusDot: document.getElementById("status-dot"),
+        statusSummary: document.getElementById("status-summary"),
+        progressFill: document.getElementById("progress-fill"),
+        btnRefresh: document.getElementById("btn-refresh"),
+        iconRefresh: document.getElementById("icon-refresh"),
+        btnTheme: document.getElementById("btn-theme"),
+        iconMoon: document.getElementById("icon-moon"),
+        iconSun: document.getElementById("icon-sun"),
+        feedFilters: document.getElementById("feed-filters"),
+        searchInput: document.getElementById("search-input"),
+        btnClearSearch: document.getElementById("btn-clear-search"),
+        categoryChips: document.getElementById("category-chips"),
+        visibleCount: document.getElementById("visible-count"),
+        prioCountLabel: document.getElementById("prio-count-label"),
+        btnPinPriority: document.getElementById("btn-pin-priority"),
+        feedList: document.getElementById("feed-list"),
+        sourcesList: document.getElementById("sources-list"),
+        savedList: document.getElementById("saved-list"),
+        navSourcesBadge: document.getElementById("nav-sources-badge"),
+        navSavedBadge: document.getElementById("nav-saved-badge"),
+        togglePinPriority: document.getElementById("toggle-pin-priority"),
+        toggleCompact: document.getElementById("toggle-compact"),
+        toggleAutoRefresh: document.getElementById("toggle-autorefresh"),
+        toast: document.getElementById("toast")
+      };
+
+      /* 5. Utilities */
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2400);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.darkTheme ? "dark" : "light");
+        el.iconMoon.classList.toggle("hidden", state.darkTheme);
+        el.iconSun.classList.toggle("hidden", !state.darkTheme);
+        const metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", state.darkTheme ? "#090d16" : "#ffffff");
+      }
+
+      function applyCompact() {
+        document.body.classList.toggle("compact-mode", state.compactMode);
+      }
+
+      function updatePinUI() {
+        el.btnPinPriority.classList.toggle("active", state.pinPriority);
+        el.btnPinPriority.textContent = state.pinPriority
+          ? "★ N1 & Nova na vrhu: UKLJ"
+          : "☆ N1 & Nova na vrhu: ISKLJ";
+        el.togglePinPriority.checked = state.pinPriority;
+      }
+
+      function stripHtml(html) {
+        if (!html) return "";
+        const tmp = document.createElement("div");
+        tmp.innerHTML = html;
+        return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+      }
+
+      function cleanHeadline(rawTitle) {
+        let t = stripHtml(rawTitle);
+        // Clean trailing source tags added by Google News RSS (e.g., " - N1 Info", " - Nova.rs")
+        t = t.replace(/\s+[-–|]\s*(N1 Info|N1 Srbija|N1|Nova\.rs|Nova|RTS|Danas|Euronews Srbija|Insajder|KRIK|021\.rs|Tanjug)\s*$/i, "");
+        return t.trim();
+      }
+
+      function cleanDescription(rawDesc, cleanTitle, source) {
+        const d = stripHtml(rawDesc);
+        if (!d) return "";
+        const lowD = d.toLowerCase();
+        const lowT = cleanTitle.toLowerCase();
+        // Google News RSS descriptions simply repeat the headline + source name; omit redundant snippet
+        if (lowD.startsWith(lowT.slice(0, 35)) || lowD === source.name.toLowerCase()) {
+          return "";
+        }
+        return d.slice(0, 210);
+      }
+
+      function formatExactTime(ts) {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return "--:--";
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        return `${hh}:${mm}`;
+      }
+
+      function formatRelativeTime(ts) {
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 60) return "upravo sada";
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `pre ${diffMin} min`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `pre ${diffHr} h`;
+        const diffDay = Math.floor(diffHr / 24);
+        return `pre ${diffDay} d`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* Strict Headline Validation */
+      function isValidArticle(title, link, source) {
+        if (!title || title.length < 10) return false;
+        const cleanTitle = title.toLowerCase().trim();
+        const cleanSource = source.name.toLowerCase().trim();
+        const cleanDomain = source.domain.toLowerCase().trim();
+
+        if (cleanTitle === cleanSource || cleanTitle === cleanDomain) return false;
+        if (cleanTitle.startsWith("direktan pristup najnovijim vestima")) return false;
+        if (cleanTitle.includes("tapnite ispod da otvorite portal")) return false;
+
+        if (!link || !link.startsWith("http")) return false;
+        try {
+          const u = new URL(link);
+          const path = u.pathname.replace(/\/+$/, "");
+          if (!path || path === "" || path === "/rss" || path === "/feed") return false;
+        } catch (e) {
+          return false;
+        }
+
+        return true;
+      }
+
+      /* 6. XML & JSON Feed Parsers */
+      function parseXmlFeed(xmlText, source) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(xmlText, "text/xml");
+        if (doc.querySelector("parsererror")) return [];
+        const maxItems = PRIORITY_IDS.has(source.id) ? 14 : 8;
+        const nodes = Array.from(doc.querySelectorAll("item, entry")).slice(0, maxItems);
+        return nodes.map((node, idx) => {
+          const title = cleanHeadline(node.querySelector("title")?.textContent || "");
+          let link = "";
+          const linkEl = node.querySelector("link");
+          if (linkEl) {
+            link = linkEl.getAttribute("href") || linkEl.textContent || "";
+          }
+          link = link.trim();
+          const descRaw =
+            node.querySelector("description")?.textContent ||
+            node.querySelector("summary")?.textContent ||
+            node.querySelector("content")?.textContent ||
+            "";
+          const desc = cleanDescription(descRaw, title, source);
+          const dateStr =
+            node.querySelector("pubDate")?.textContent ||
+            node.querySelector("published")?.textContent ||
+            node.querySelector("updated")?.textContent ||
+            "";
+          let ts = Date.parse(dateStr);
+          if (isNaN(ts) || ts > Date.now() + 300000) {
+            ts = Date.now() - idx * 5 * 60000;
+          }
+          return {
+            uid: `${source.id}_${title.toLowerCase().slice(0, 42)}`,
+            sourceId: source.id,
+            sourceName: source.name,
+            sourceColor: source.color,
+            category: source.cat,
+            title,
+            desc,
+            link,
+            ts
+          };
+        }).filter(item => isValidArticle(item.title, item.link, source));
+      }
+
+      function mapRss2JsonItems(data, source) {
+        if (!data || data.status !== "ok" || !Array.isArray(data.items) || data.items.length === 0) {
+          return [];
+        }
+        const maxItems = PRIORITY_IDS.has(source.id) ? 14 : 8;
+        return data.items.slice(0, maxItems).map((it, idx) => {
+          let ts = Date.parse((it.pubDate || "").replace(" ", "T") + "Z");
+          if (isNaN(ts)) ts = Date.parse(it.pubDate || "");
+          if (isNaN(ts) || ts > Date.now() + 300000) ts = Date.now() - idx * 6 * 60000;
+          const title = cleanHeadline(it.title);
+          const link = (it.link || "").trim();
+          const desc = cleanDescription(it.description || it.content || "", title, source);
+          return {
+            uid: `${source.id}_${title.toLowerCase().slice(0, 42)}`,
+            sourceId: source.id,
+            sourceName: source.name,
+            sourceColor: source.color,
+            category: source.cat,
+            title,
+            desc,
+            link,
+            ts
+          };
+        }).filter(item => isValidArticle(item.title, item.link, source));
+      }
+
+      /* 7. Multi-Transport Parallel Fetchers */
+      let jsonpSeq = 0;
+      function fetchJsonpRss(rssUrl, source, timeoutMs = 4800) {
+        return new Promise((resolve, reject) => {
+          const cbName = `__sv_cb_${++jsonpSeq}_${Date.now()}`;
+          const script = document.createElement("script");
+          let settled = false;
+
+          const cleanup = () => {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          };
+
+          const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            reject(new Error("JSONP timeout"));
+          }, timeoutMs);
+
+          window[cbName] = function (data) {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            const items = mapRss2JsonItems(data, source);
+            if (items.length > 0) resolve(items);
+            else reject(new Error("JSONP empty"));
+          };
+
+          script.onerror = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            reject(new Error("JSONP network error"));
+          };
+
+          script.src = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}&callback=${cbName}`;
+          document.head.appendChild(script);
+        });
+      }
+
+      async function fetchWithTimeout(url, timeoutMs = 5000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
+          clearTimeout(timer);
+          return res;
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      async function fetchViaRss2JsonFetch(rssUrl, source) {
+        const res = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, 4600);
+        if (!res.ok) throw new Error("rss2json fetch err");
+        const data = await res.json();
+        const items = mapRss2JsonItems(data, source);
+        if (items.length === 0) throw new Error("rss2json empty");
+        return items;
+      }
+
+      async function fetchViaAllOrigins(rssUrl, source) {
+        const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`, 5200);
+        if (!res.ok) throw new Error("allorigins err");
+        const json = await res.json();
+        if (!json || !json.contents) throw new Error("allorigins empty");
+        const items = parseXmlFeed(json.contents, source);
+        if (items.length === 0) throw new Error("allorigins parse empty");
+        return items;
+      }
+
+      async function fetchViaAllOriginsRaw(rssUrl, source) {
+        const res = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, 5200);
+        if (!res.ok) throw new Error("allorigins raw err");
+        const xmlText = await res.text();
+        const items = parseXmlFeed(xmlText, source);
+        if (items.length === 0) throw new Error("allorigins raw parse empty");
+        return items;
+      }
+
+      async function fetchViaCodeTabs(rssUrl, source) {
+        const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rssUrl)}`, 5200);
+        if (!res.ok) throw new Error("codetabs err");
+        const xmlText = await res.text();
+        const items = parseXmlFeed(xmlText, source);
+        if (items.length === 0) throw new Error("codetabs parse empty");
+        return items;
+      }
+
+      function fetchSingleSourceFast(source) {
+        const racers = [];
+        source.rss.forEach(rssUrl => {
+          racers.push(fetchJsonpRss(rssUrl, source, 4800));
+          racers.push(fetchViaRss2JsonFetch(rssUrl, source));
+          racers.push(fetchViaAllOrigins(rssUrl, source));
+          racers.push(fetchViaAllOriginsRaw(rssUrl, source));
+          racers.push(fetchViaCodeTabs(rssUrl, source));
+        });
+
+        return new Promise((resolve) => {
+          let rejectedCount = 0;
+          let resolved = false;
+          racers.forEach(p => {
+            Promise.resolve(p).then(
+              val => {
+                if (!resolved && val && val.length > 0) {
+                  resolved = true;
+                  resolve(val);
+                }
+              },
+              () => {
+                rejectedCount++;
+                if (!resolved && rejectedCount === racers.length) {
+                  resolve(null);
+                }
+              }
+            );
+          });
+        });
+      }
+
+      /* 8. Progressive Streaming Feed Refresh (Priority Sources First) */
+      let renderDebounce = null;
+      function scheduleProgressiveRender() {
+        if (renderDebounce) return;
+        renderDebounce = setTimeout(() => {
+          renderDebounce = null;
+          renderFeed();
+          renderSourcesTab();
+        }, 140);
+      }
+
+      async function refreshAllFeeds() {
+        if (state.isFetching) return;
+        state.isFetching = true;
+        el.iconRefresh.classList.add("spin");
+        el.statusDot.classList.add("loading");
+        el.progressFill.style.width = "10%";
+
+        const enabledSet = new Set(state.enabledSources);
+        // Sort active sources so N1 & Nova.rs always start fetching first
+        const activeSources = SOURCES
+          .filter(s => enabledSet.has(s.id))
+          .sort((a, b) => (b.priority ? 1 : 0) - (a.priority ? 1 : 0));
+
+        SOURCES.forEach(s => {
+          state.sourceStatus[s.id] = enabledSet.has(s.id) ? "loading" : "off";
+          state.sourceCount[s.id] = 0;
+        });
+        renderSourcesTab();
+
+        if (activeSources.length === 0) {
+          state.itemsMap.clear();
+          state.isFetching = false;
+          el.iconRefresh.classList.remove("spin");
+          el.statusDot.classList.remove("loading");
+          el.progressFill.style.width = "0%";
+          el.statusSummary.textContent = "Nijedan izvor nije izabran";
+          renderFeed();
+          return;
+        }
+
+        const freshMap = new Map();
+        let completed = 0;
+        let liveSourcesCount = 0;
+
+        await Promise.all(
+          activeSources.map(async (src) => {
+            const liveItems = await fetchSingleSourceFast(src);
+            if (liveItems && liveItems.length > 0) {
+              state.sourceStatus[src.id] = "live";
+              state.sourceCount[src.id] = liveItems.length;
+              liveSourcesCount++;
+              liveItems.forEach(it => freshMap.set(it.uid, it));
+            } else {
+              state.sourceStatus[src.id] = "unavailable";
+              state.sourceCount[src.id] = 0;
+            }
+
+            state.itemsMap = new Map(freshMap);
+            completed++;
+            const pct = Math.round((completed / activeSources.length) * 100);
+            el.progressFill.style.width = `${pct}%`;
+            el.statusSummary.textContent = `Učitano ${completed}/${activeSources.length} (${liveSourcesCount} sa vestima)...`;
+            scheduleProgressiveRender();
+          })
+        );
+
+        state.lastUpdated = Date.now();
+        state.isFetching = false;
+        el.iconRefresh.classList.remove("spin");
+        el.statusDot.classList.remove("loading");
+        setTimeout(() => {
+          el.progressFill.style.width = "0%";
+        }, 400);
+
+        const finalSorted = Array.from(state.itemsMap.values()).sort((a, b) => b.ts - a.ts);
+        if (finalSorted.length > 0) {
+          safeStorage.set("sv_cache_v5", finalSorted.slice(0, 220));
+        } else if (state.cachedItems.length > 0) {
+          state.cachedItems.forEach(it => state.itemsMap.set(it.uid, it));
+          showToast("Prikazane poslednje učitane vesti");
+        }
+
+        el.statusSummary.textContent = `${liveSourcesCount}/${activeSources.length} izvora sa vestima · ${formatExactTime(state.lastUpdated)}`;
+        renderFeed();
+        renderSourcesTab();
+      }
+
+      /* 9. Rendering */
+      function isSaved(uid) {
+        return state.savedItems.some(x => x.uid === uid);
+      }
+
+      function createCardHtml(item) {
+        const saved = isSaved(item.uid);
+        const isPrio = PRIORITY_IDS.has(item.sourceId);
+        return `
+          <article class="news-card ${isPrio ? "is-priority" : ""}">
+            <div class="card-meta">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="source-tag">
+                  <span class="source-dot" style="background:${escapeHtml(item.sourceColor)}"></span>
+                  ${escapeHtml(item.sourceName)}
+                </span>
+                ${isPrio ? `<span class="prio-badge">★ Prioritet</span>` : `<span class="cat-tag">${escapeHtml(item.category)}</span>`}
+              </div>
+              <div class="time-tag">
+                <span class="time-exact">${formatExactTime(item.ts)}</span> · ${formatRelativeTime(item.ts)}
+              </div>
+            </div>
+            <h3 class="news-title">
+              <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+            </h3>
+            ${item.desc ? `<p class="news-desc">${escapeHtml(item.desc)}</p>` : ""}
+            <div class="card-actions">
+              <a class="read-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">
+                Pročitaj vest ↗
+              </a>
+              <div class="card-btns">
+                <button type="button" class="mini-btn ${saved ? "saved" : ""}" data-action="save" data-uid="${escapeHtml(item.uid)}">
+                  ${saved ? "★ Sačuvano" : "☆ Sačuvaj"}
+                </button>
+                <button type="button" class="mini-btn" data-action="share" data-uid="${escapeHtml(item.uid)}">
+                  Podeli
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderFeed() {
+        const enabledSet = new Set(state.enabledSources);
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const allItems = Array.from(state.itemsMap.values());
+
+        const filtered = allItems.filter(item => {
+          if (!enabledSet.has(item.sourceId)) return false;
+          if (state.selectedCategory === "PRIORITET") {
+            if (!PRIORITY_IDS.has(item.sourceId)) return false;
+          } else if (state.selectedCategory !== "Sve") {
+            if (item.category !== state.selectedCategory) return false;
+          }
+          if (q) {
+            const hay = `${item.title} ${item.desc} ${item.sourceName}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        /* Sort: If pinPriority is ON (and viewing "Sve" without search), put N1 & Nova.rs first, then chronological */
+        filtered.sort((a, b) => {
+          if (state.pinPriority && state.selectedCategory === "Sve" && !q) {
+            const aPrio = PRIORITY_IDS.has(a.sourceId) ? 1 : 0;
+            const bPrio = PRIORITY_IDS.has(b.sourceId) ? 1 : 0;
+            if (aPrio !== bPrio) return bPrio - aPrio;
+          }
+          return b.ts - a.ts;
+        });
+
+        const prioTotal = allItems.filter(x => enabledSet.has(x.sourceId) && PRIORITY_IDS.has(x.sourceId)).length;
+
+        el.visibleCount.textContent = filtered.length;
+        el.prioCountLabel.textContent = `N1 & Nova: ${prioTotal}`;
+
+        if (filtered.length === 0) {
+          el.feedList.innerHTML = `
+            <div class="empty-state">
+              <div style="font-weight:700; font-size:15px; color:var(--text); margin-bottom:4px;">
+                ${state.isFetching ? "Preuzimanje vesti sa N1, Nova.rs i ostalih portala..." : "Nema pronađenih vesti"}
+              </div>
+              <div style="font-size:13px;">
+                ${state.isFetching ? "Sačekajte par sekundi dok stignu najnoviji naslovi." : "Promenite filter kategorije, obrišite pretragu ili tapnite Osveži."}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        el.feedList.innerHTML = filtered.slice(0, 200).map(createCardHtml).join("");
+      }
+
+      function renderSourcesTab() {
+        const enabledSet = new Set(state.enabledSources);
+        el.navSourcesBadge.textContent = enabledSet.size;
+
+        el.sourcesList.innerHTML = SOURCES.map(src => {
+          const checked = enabledSet.has(src.id);
+          const isPrio = PRIORITY_IDS.has(src.id);
+          const st = state.sourceStatus[src.id] || (checked ? "loading" : "off");
+          const cnt = state.sourceCount[src.id] || 0;
+          let statusLabel = "Isključeno";
+          if (st === "live") statusLabel = `✅ ${cnt} vesti sa naslovom`;
+          else if (st === "unavailable") statusLabel = "⚪ Bez RSS naslova (sakriveno)";
+          else if (st === "loading") statusLabel = "⏳ Provera RSS-a...";
+
+          return `
+            <div class="source-item ${isPrio ? "prio-source" : ""}">
+              <div class="source-info">
+                <div class="source-name-row">
+                  <span class="source-dot" style="background:${escapeHtml(src.color)}"></span>
+                  <span>${escapeHtml(src.name)}</span>
+                  ${isPrio ? `<span class="prio-badge">★ Prioritet</span>` : ""}
+                </div>
+                <div class="source-sub">${escapeHtml(src.domain)} · ${statusLabel}</div>
+              </div>
+              <label class="switch" aria-label="Uključi ${escapeHtml(src.name)}">
+                <input type="checkbox" data-source-toggle="${escapeHtml(src.id)}" ${checked ? "checked" : ""} />
+                <span class="slider"></span>
+              </label>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderSavedTab() {
+        const count = state.savedItems.length;
+        el.navSavedBadge.textContent = count;
+        el.navSavedBadge.classList.toggle("hidden", count === 0);
+
+        if (count === 0) {
+          el.savedList.innerHTML = `
+            <div class="empty-state">
+              <div style="font-weight:700; font-size:15px; color:var(--text); margin-bottom:4px;">Lista sačuvanih vesti je prazna</div>
+              <div style="font-size:13px;">Tapnite na "☆ Sačuvaj" kod bilo koje vesti da biste je sačuvali za kasnije čitanje.</div>
+            </div>
+          `;
+          return;
+        }
+        el.savedList.innerHTML = state.savedItems.map(createCardHtml).join("");
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.getElementById("tab-feed").classList.toggle("hidden", tabName !== "feed");
+        document.getElementById("tab-sources").classList.toggle("hidden", tabName !== "sources");
+        document.getElementById("tab-saved").classList.toggle("hidden", tabName !== "saved");
+        document.getElementById("tab-settings").classList.toggle("hidden", tabName !== "settings");
+        el.feedFilters.classList.toggle("hidden", tabName !== "feed");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* 10. Event Listeners */
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      el.btnRefresh.addEventListener("click", refreshAllFeeds);
+
+      el.btnTheme.addEventListener("click", () => {
+        state.darkTheme = !state.darkTheme;
+        safeStorage.set("sv_dark_v5", state.darkTheme);
+        applyTheme();
+      });
+
+      function setPinPriority(val) {
+        state.pinPriority = Boolean(val);
+        safeStorage.set("sv_pin_priority_v5", state.pinPriority);
+        updatePinUI();
+        renderFeed();
+      }
+
+      el.btnPinPriority.addEventListener("click", () => {
+        setPinPriority(!state.pinPriority);
+        showToast(state.pinPriority ? "N1 i Nova.rs su na vrhu liste" : "Prikaz po vremenu objave za sve portale");
+      });
+
+      el.togglePinPriority.addEventListener("change", e => {
+        setPinPriority(e.target.checked);
+      });
+
+      el.searchInput.addEventListener("input", e => {
+        state.searchQuery = e.target.value;
+        el.btnClearSearch.classList.toggle("visible", state.searchQuery.length > 0);
+        renderFeed();
+      });
+
+      el.btnClearSearch.addEventListener("click", () => {
+        state.searchQuery = "";
+        el.searchInput.value = "";
+        el.btnClearSearch.classList.remove("visible");
+        renderFeed();
+      });
+
+      el.categoryChips.addEventListener("click", e => {
+        const chip = e.target.closest(".chip");
+        if (!chip) return;
+        state.selectedCategory = chip.dataset.cat;
+        el.categoryChips.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderFeed();
+      });
+
+      document.addEventListener("click", async e => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const uid = btn.dataset.uid;
+        const item = state.itemsMap.get(uid) || state.savedItems.find(x => x.uid === uid);
+        if (!item) return;
+
+        if (action === "save") {
+          const existsIdx = state.savedItems.findIndex(x => x.uid === uid);
+          if (existsIdx >= 0) {
+            state.savedItems.splice(existsIdx, 1);
+            showToast("Uklonjeno iz sačuvanih vesti");
+          } else {
+            state.savedItems.unshift(item);
+            showToast("Vest je sačuvana na telefonu");
+          }
+          safeStorage.set("sv_saved_v5", state.savedItems);
+          renderFeed();
+          renderSavedTab();
+        } else if (action === "share") {
+          const shareText = `${item.title} (${item.sourceName})`;
+          if (navigator.share) {
+            try {
+              await navigator.share({ title: item.sourceName, text: shareText, url: item.link });
+            } catch (err) {}
+          } else if (navigator.clipboard) {
+            try {
+              await navigator.clipboard.writeText(`${shareText} - ${item.link}`);
+              showToast("Link vesti kopiran!");
+            } catch (err) {
+              showToast("Kopiranje nije podržano");
+            }
+          }
+        }
+      });
+
+      el.sourcesList.addEventListener("change", e => {
+        const toggle = e.target.closest("[data-source-toggle]");
+        if (!toggle) return;
+        const id = toggle.dataset.sourceToggle;
+        const set = new Set(state.enabledSources);
+        if (toggle.checked) set.add(id);
+        else set.delete(id);
+        state.enabledSources = Array.from(set);
+        safeStorage.set("sv_enabled_v5", state.enabledSources);
+        renderSourcesTab();
+        renderFeed();
+      });
+
+      document.getElementById("btn-enable-all").addEventListener("click", () => {
+        state.enabledSources = SOURCES.map(s => s.id);
+        safeStorage.set("sv_enabled_v5", state.enabledSources);
+        renderSourcesTab();
+        refreshAllFeeds();
+      });
+
+      document.getElementById("btn-disable-all").addEventListener("click", () => {
+        state.enabledSources = [];
+        safeStorage.set("sv_enabled_v5", []);
+        renderSourcesTab();
+        renderFeed();
+      });
+
+      document.getElementById("btn-clear-saved").addEventListener("click", () => {
+        state.savedItems = [];
+        safeStorage.set("sv_saved_v5", []);
+        renderSavedTab();
+        renderFeed();
+        showToast("Sačuvane vesti su obrisane");
+      });
+
+      el.toggleCompact.checked = state.compactMode;
+      el.toggleCompact.addEventListener("change", e => {
+        state.compactMode = e.target.checked;
+        safeStorage.set("sv_compact_v5", state.compactMode);
+        applyCompact();
+      });
+
+      el.toggleAutoRefresh.checked = state.autoRefresh;
+      el.toggleAutoRefresh.addEventListener("change", e => {
+        state.autoRefresh = e.target.checked;
+        safeStorage.set("sv_autorefresh_v5", state.autoRefresh);
+        showToast(state.autoRefresh ? "Automatsko osvežavanje uključeno" : "Automatsko osvežavanje isključeno");
+      });
+
+      document.getElementById("btn-reset-cache").addEventListener("click", () => {
+        safeStorage.remove("sv_cache_v5");
+        state.itemsMap.clear();
+        renderFeed();
+        refreshAllFeeds();
+        showToast("Keš obrisan, osvežavanje...");
+      });
+
+      document.getElementById("btn-share-app").addEventListener("click", async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Srbija Vesti Uživo",
+              text: "Najnovije vesti sa N1, Nova.rs i srpskih portala.",
+              url: window.location.href
+            });
+          } catch (e) {}
+        } else {
+          showToast("Kopirajte adresu iz pregledača za deljenje");
+        }
+      });
+
+      /* 11. Immediate Boot */
+      applyTheme();
+      applyCompact();
+      updatePinUI();
+
+      if (state.cachedItems.length > 0) {
+        state.cachedItems.forEach(it => state.itemsMap.set(it.uid, it));
+      }
+
+      renderFeed();
+      renderSourcesTab();
+      renderSavedTab();
+      refreshAllFeeds();
+
+      setInterval(() => {
+        if (state.autoRefresh && !document.hidden) {
+          refreshAllFeeds();
+        }
+      }, 300000);
+    })();
+  </script>
+</body>
+</html>
